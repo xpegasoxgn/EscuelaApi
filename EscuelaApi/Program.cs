@@ -20,6 +20,7 @@ builder.Services.AddDbContext<EscuelaDbContext>(options =>
 // Registrar servicios de logica de negocio
 builder.Services.AddScoped<IEstudianteService, EstudianteService>();
 builder.Services.AddScoped<IProfesorService, ProfesorService>();
+builder.Services.AddScoped<IInscripcionService, InscripcionService>();
 
 var app = builder.Build();
 
