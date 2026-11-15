@@ -29,7 +29,9 @@ namespace EscuelaApi.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<List<Estudiantes>>> obtenerPorId(int id)
         {
-            var estudiantes = await _context.Estudiantes.AsNoTracking().FirstOrDefaultAsync(e => e.IdEstudiante == id);
+            var estudiantes = await _context.Estudiantes.AsNoTracking()
+                // busca un registro que coincida con el id  si no encuentra devuelve null
+                .FirstOrDefaultAsync(e => e.IdEstudiante == id);
             if(estudiantes is null)
             {
                 return NotFound(new { mensaje = $"No existe un estudiante con ID  {id}. favor de revisar" });

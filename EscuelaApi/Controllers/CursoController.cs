@@ -16,7 +16,10 @@ namespace EscuelaApi.Controllers
         [HttpGet]
         public async Task<IActionResult> listar()
         {
-            var cursos = await _db.Cursos.AsNoTracking().OrderBy(c => c.IdCurso).ToListAsync();
+            var cursos = await _db.Cursos
+                //Usamos en consultas de solo lectura  en el put no lo usamos porque queremos que EF core haga un seguimiento de los cambios y pueda generar el update
+                .AsNoTracking()
+                .OrderBy(c => c.IdCurso).ToListAsync();
 
             return Ok(cursos);
         }

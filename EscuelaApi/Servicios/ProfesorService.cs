@@ -14,12 +14,18 @@ namespace EscuelaApi.Servicios
         }
         public Task<List <Profesor>> ListarAsync()
         {
-            return _db.Profesores.AsNoTracking().OrderBy(p => p.IdProfesor).ToListAsync();
+            return _db.Profesores
+                .AsNoTracking()
+                // define el orden en que queremos recibir los regitros de la bd
+                .OrderBy(p => p.IdProfesor)
+                // Ejecutar la consulta y traer los resultados como lista
+                .ToListAsync();
         }
         public async Task<Profesor> CrearAsync(string nombre)
         {
             var profesor = new Profesor { Nombre = nombre.Trim() };
             _db.Profesores.Add(profesor); //preramos el registro.
+            //Envia  a SQL los cambios pendientes insert update  o delete y EF core obtiene el id generado por la bd
             await _db.SaveChangesAsync();// lo guarda y obtiene el id generado
             return profesor;
         }

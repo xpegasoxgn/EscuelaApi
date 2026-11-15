@@ -22,7 +22,9 @@ namespace EscuelaApi.Servicios
             }
 
             //hay al menos una inscripcion pendiente 
-            bool tieneInscripcion = await _db.Inscripciones.AnyAsync(i => i.IdEstudiante == id);
+            bool tieneInscripcion = await _db.Inscripciones
+                // pregunta  "existe alemenos uno ?" tru o false no trae una lista o algo
+                .AnyAsync(i => i.IdEstudiante == id);
             //select 1 from inscripcion where idEstudiante =:id
             if(tieneInscripcion)
             {

@@ -32,9 +32,10 @@ namespace EscuelaApi.Infrastructura.Conexiones
             modelBuilder.Entity<Curso>().HasKey(e => e.IdCurso);
 
             modelBuilder.Entity<Inscripcion>().ToTable("Inscripcion", "dbo");
-            modelBuilder.Entity<Inscripcion>().HasKey(e => e.IdCurso);
+            modelBuilder.Entity<Inscripcion>().HasKey(e => e.IdInscripcion);
 
             //paso 3 mapear la entidad en la tabla bd
+            //indicamos a que tabla corresponde la entidad y que prouedad indentifica cada fila de la tabla. Esto es necesario para que EF core pueda generar las consultas sql correctas.
             modelBuilder.Entity<Profesor>().ToTable("Profesor", "dbo");
             modelBuilder.Entity<Profesor>().HasKey(e => e.IdProfesor);
 
@@ -45,6 +46,7 @@ namespace EscuelaApi.Infrastructura.Conexiones
         public DbSet<Inscripcion> Inscripciones => Set<Inscripcion>();
 
         // paso 2  definimo el array de profesores
+        //es el punto de partida para consultar o guardar profesores desde C#. No es una lita que ya esta cargada 
         public DbSet<Profesor> Profesores => Set<Profesor>();
 
     }

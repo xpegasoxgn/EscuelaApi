@@ -25,6 +25,9 @@ builder.Services.AddScoped<IEstudianteService, EstudianteService>();
 //paso 5 registrar la service en program.cs
 builder.Services.AddScoped<IProfesorService, ProfesorService>();
 
+//paso 4 registrar la service en program.cs
+builder.Services.AddScoped<IInscripcionService, InscripcionService>();
+
 
 var app = builder.Build();
 
