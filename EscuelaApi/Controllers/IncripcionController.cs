@@ -28,5 +28,19 @@ namespace EscuelaApi.Controllers
             };
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Listar([FromQuery] int? idEstudiante = null)
+        {
+            if (idEstudiante.HasValue && idEstudiante.Value <= 0)
+            {
+                return BadRequest(new { mensaje = "El ID del estudiante debe ser un número positivo." });
+            }
+
+            var inscripciones = await _inscripcionService.ListarAsync(idEstudiante);
+            
+
+            return Ok(inscripciones);
+        }
+
     }
 }

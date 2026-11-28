@@ -1,7 +1,7 @@
 ﻿using EscuelaApi.Entidades;
 using EscuelaApi.Infrastructura.Conexiones;
 using Microsoft.EntityFrameworkCore;
-
+using EscuelaApi.Dtos;
 namespace EscuelaApi.Servicios
 {
     // paso 3 definir el service creando la inscripcion 
@@ -47,6 +47,38 @@ namespace EscuelaApi.Servicios
             _db.Inscripciones.Add(inscripcion);
             await _db.SaveChangesAsync();
             return (ResultadoInscripcion.Creada,inscripcion);
+        }
+
+        public async Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante = null)
+        {
+            var consulta = from inscripcion in _db.Inscripciones
+                           join estudiante in _db.Estudiantes
+                            on inscripcion.IdEstudiante equals estudiante.IdEstudiante
+                           join curso in _db.Cursos
+                            on inscripcion.IdCurso equals curso.IdCurso
+                           orderby inscripcion.IdInscripcion
+                           select new InscripcionRespuestaDto
+                           {
+                               IdInscripcion = inscripcion.IdInscripcion,
+                               IdEstudiante = estudiante.IdEstudiante,
+                               NombreEstudiante = estudiante.Nombre,
+                               IdCurso = curso.IdCurso,
+                               NombreCurso = curso.Nombre,
+                               FechaInscripcion = inscripcion.FechaInscripcion
+                           };
+
+
+            //consultando un servicio externo  digamos consultamos la base de la aduana 
+
+            // async permite trabajar con esperas 
+            // await indica en que punto necesitamos esperar el resultado para continuar  mientras la bd responde el servidor atender otras solictudes 
+            if (idEstudiante.HasValue)
+            {
+                consulta = consulta.Where(inscripcion => inscripcion.IdEstudiante == idEstudiante.Value);
+            }
+             
+            return await consulta.ToListAsync();
+
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using EscuelaApi.Entidades;
+using EscuelaApi.Dtos;
 
 // paso 2 definir la interfaz de nuestro servicio de inscripcion
 namespace EscuelaApi.Servicios
@@ -7,7 +8,8 @@ namespace EscuelaApi.Servicios
     {
         Task<(ResultadoInscripcion Resultado , Inscripcion? inscripcion)>
             CrearAsync(int idestudiante,int idcurso);
-        
+            Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante=null);
+
     }
     public enum ResultadoInscripcion
     {
@@ -17,4 +19,8 @@ namespace EscuelaApi.Servicios
         InscripcionExistente,
         Duplicada
     }
+
+    
+
+
 }
