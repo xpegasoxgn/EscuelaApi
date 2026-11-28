@@ -1,6 +1,7 @@
 using EscuelaApi.Entidades;
 using EscuelaApi.Infraestructura.Conexiones;
 using Microsoft.EntityFrameworkCore;
+using EscuelaApi.DTO;
 
 namespace EscuelaApi.Servicios
 {
@@ -47,6 +48,32 @@ namespace EscuelaApi.Servicios
             await _db.SaveChangesAsync();
 
             return (ResultadoInscripcion.Creada, inscripcion);
+        }
+
+        public async Task<List<InscripcionRespuestaDTO>> ListarAsync(int? idEstudiante = null)
+        {
+            var consulta = from inscripcion in _db.Inscripciones
+                           join estudiante in _db.Estudiantes 
+                            on inscripcion.IdEstudiante equals estudiante.IdEstudiante
+                           join curso in _db.Cursos 
+                            on inscripcion.IdCurso equals curso.IdCurso
+                           orderby inscripcion.IdInscripcion
+                           select new InscripcionRespuestaDTO
+                           {
+                               IdInscripcion = inscripcion.IdInscripcion,
+                               IdEstudiante = estudiante.IdEstudiante,
+                               NombreEstudiante = estudiante.Nombre,
+                               IdCurso = curso.IdCurso,
+                               NombreCurso = curso.Nombre,
+                               FechaInscripcion = inscripcion.FechaInscripcion.ToDateTime(TimeOnly.MinValue)
+                           };
+
+            if (idEstudiante.HasValue)
+            {
+                consulta = consulta.Where(i => i.IdEstudiante == idEstudiante.Value);
+            }
+
+            return await consulta.ToListAsync();
         }
     }
 }
