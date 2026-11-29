@@ -50,7 +50,7 @@ namespace EscuelaApi.Servicios
             return (ResultadoInscripcion.Creada, inscripcion);
         }
 
-        public async Task<List<InscripcionRespuestaDTO>> ListarAsync(int? idEstudiante = null)
+        public async Task<List<InscripcionRespuestaDTO>> ListarAsync(int? idEstudiante = null, int? idCurso = null)
         {
             var consulta = from inscripcion in _db.Inscripciones
                            join estudiante in _db.Estudiantes 
@@ -72,8 +72,25 @@ namespace EscuelaApi.Servicios
             {
                 consulta = consulta.Where(i => i.IdEstudiante == idEstudiante.Value);
             }
+            if (idCurso.HasValue)
+            {
+                consulta = consulta.Where(i => i.IdCurso == idCurso.Value);
+            }
 
             return await consulta.ToListAsync();
+        }
+
+        public async Task<ResultadoCancelarInscripcion> CancelarAsync(int idInscripcion)
+        {
+            var inscripcion = await _db.Inscripciones.FindAsync(idInscripcion);
+            if (inscripcion == null)
+            {
+                return ResultadoCancelarInscripcion.InscripcionNoEncontrada;
+            }
+
+            _db.Inscripciones.Remove(inscripcion); // Preparando la eliminación de la inscripción
+            await _db.SaveChangesAsync();
+            return ResultadoCancelarInscripcion.Cancelada;
         }
     }
 }

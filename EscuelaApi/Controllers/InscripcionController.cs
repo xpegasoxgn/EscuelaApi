@@ -31,16 +31,41 @@ namespace EscuelaApi.Controllers
             };
         }
 
+        // GET: api/inscripciones?idEstudiante=1&idCurso=2
         [HttpGet]
-        public async Task<IActionResult> Listar([FromQuery] int? idEstudiante = null)
+        public async Task<IActionResult> Listar([FromQuery] int? idEstudiante = null, [FromQuery] int? idCurso = null)
         {
             if (idEstudiante.HasValue && idEstudiante.Value <= 0)
             {
                 return BadRequest(new { mensaje = "El ID del estudiante debe ser un número positivo." });
             }
 
-            var inscripciones = await _inscripcionService.ListarAsync(idEstudiante);
+            if (idCurso.HasValue && idCurso.Value <= 0)
+            {
+                return BadRequest(new { mensaje = "El ID del curso debe ser un número positivo." });
+            }
+
+            var inscripciones = await _inscripcionService.ListarAsync(idEstudiante, idCurso);
             return Ok(inscripciones);
+        }
+
+        // DELETE: api/inscripciones/{id}
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest(new { mensaje = "El ID de la inscripción debe ser un número positivo." });
+            }
+
+            var resultado = await _inscripcionService.CancelarAsync(id);
+
+            return resultado switch
+            {
+                ResultadoCancelarInscripcion.Cancelada => Ok(new { mensaje = "Inscripción cancelada exitosamente." }),
+                ResultadoCancelarInscripcion.InscripcionNoEncontrada => NotFound(new { mensaje = "Inscripción no encontrada." }),
+                _ => StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = "Ocurrió un error inesperado al cancelar la inscripción." })
+            };
         }
     }
 }
