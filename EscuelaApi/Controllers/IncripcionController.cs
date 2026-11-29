@@ -41,6 +41,20 @@ namespace EscuelaApi.Controllers
 
             return Ok(inscripciones);
         }
-
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            if(id<=0)
+            {
+                return BadRequest(new { mensaje = "El ID de la inscripción debe ser un número positivo." });
+            }
+            var resultado = await _inscripcionService.CancelarAsync(id);
+            return resultado switch
+            {
+                ResultadoCancelarInscripcion.Cancelada => Ok(new { mensaje = "Inscripción cancelada exitosamente." }),
+                ResultadoCancelarInscripcion.InscripcionNoEncontrada => NotFound(new { mensaje = "Inscripción no encontrada." }),
+                _ => StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = "Ocurrió un error inesperado al cancelar la inscripción." })
+            };
+        }
     }
 }

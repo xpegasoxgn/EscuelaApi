@@ -80,5 +80,16 @@ namespace EscuelaApi.Servicios
             return await consulta.ToListAsync();
 
         }
+        public async Task<ResultadoCancelarInscripcion> CancelarAsync(int idInscripcion)
+        {
+            var inscripcion = await _db.Inscripciones.FindAsync(idInscripcion);
+            if (inscripcion == null)
+            {
+                return ResultadoCancelarInscripcion.InscripcionNoEncontrada;
+            }
+            _db.Inscripciones.Remove(inscripcion);//preparando la elimininacion|    
+            await _db.SaveChangesAsync();
+            return ResultadoCancelarInscripcion.Cancelada;
+        }
     }
 }
