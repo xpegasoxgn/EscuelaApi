@@ -29,14 +29,18 @@ namespace EscuelaApi.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Listar([FromQuery] int? idEstudiante = null)
+        public async Task<IActionResult> Listar([FromQuery] int? idEstudiante = null, [FromQuery] int? idCurso = null)
         {
             if (idEstudiante.HasValue && idEstudiante.Value <= 0)
             {
                 return BadRequest(new { mensaje = "El ID del estudiante debe ser un número positivo." });
             }
+            if (idCurso.HasValue && idCurso.Value <= 0)
+            {
+                return BadRequest(new { mensaje = "El ID del curso  debe ser mayor a 0 o positivo." });
+            }
 
-            var inscripciones = await _inscripcionService.ListarAsync(idEstudiante);
+            var inscripciones = await _inscripcionService.ListarAsync(idEstudiante, idCurso);
             
 
             return Ok(inscripciones);
@@ -56,5 +60,8 @@ namespace EscuelaApi.Controllers
                 _ => StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = "Ocurrió un error inesperado al cancelar la inscripción." })
             };
         }
+
+        //La administración necesita consultar quiénes están inscritos en un curso.
+        //También quiere comprobar las inscripciones de un estudiante en un curso específico
     }
 }

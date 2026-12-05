@@ -8,7 +8,7 @@ namespace EscuelaApi.Servicios
     {
         Task<(ResultadoInscripcion Resultado , Inscripcion? inscripcion)>
             CrearAsync(int idestudiante,int idcurso);
-            Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante=null);
+            Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante=null, int? idCurso=null);
         Task <ResultadoCancelarInscripcion> CancelarAsync(int idInscripcion);
 
 

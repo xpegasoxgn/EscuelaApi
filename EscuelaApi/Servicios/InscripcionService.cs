@@ -49,7 +49,8 @@ namespace EscuelaApi.Servicios
             return (ResultadoInscripcion.Creada,inscripcion);
         }
 
-        public async Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante = null)
+        public async Task<List<InscripcionRespuestaDto>> ListarAsync(int? idEstudiante = null,
+            int? idCurso =null)
         {
             var consulta = from inscripcion in _db.Inscripciones
                            join estudiante in _db.Estudiantes
@@ -75,6 +76,10 @@ namespace EscuelaApi.Servicios
             if (idEstudiante.HasValue)
             {
                 consulta = consulta.Where(inscripcion => inscripcion.IdEstudiante == idEstudiante.Value);
+            }
+            if(idCurso.HasValue)
+            {
+                consulta = consulta.Where(inscripcion => inscripcion.IdCurso == idCurso.Value);
             }
              
             return await consulta.ToListAsync();
