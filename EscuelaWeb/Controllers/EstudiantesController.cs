@@ -14,7 +14,7 @@ namespace EscuelaWeb.Controllers
                 new EstudianteViewModel { IdEstudiante = 2, Nombre = "María"},
                 new EstudianteViewModel { IdEstudiante = 3, Nombre = "Carlos"}
             };
-            return View();
+            return View(estudiantes);
         }
     }
 }
