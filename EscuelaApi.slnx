@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="EscuelaApi/EscuelaApi.csproj" />
+  <Project Path="EscuelaWeb/EscuelaWeb.csproj" Id="95c81f0c-496f-4d8f-afd0-b7d4f7bcdd0c" />
 </Solution>
