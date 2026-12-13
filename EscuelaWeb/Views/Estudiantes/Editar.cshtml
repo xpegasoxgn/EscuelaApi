@@ -1,0 +1,33 @@
+﻿@model EscuelaWeb.Models.EditarEstudianteViewModel
+@{
+    ViewData["Title"] = "Editar Estudiante";
+
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <h1>Editar estudiante</h1>
+        </div>
+        <div class="card-body">
+            <p class="text-bg-secondary">
+                Modificar el nombre del estudiante registrado con id @Model.IdEstudiante.
+            </p>
+            <form asp-controller="Estudiantes" asp-action="Editar" asp-route-id="@Model.IdEstudiante" method="post">
+                   <input type="hidden" asp-for="IdEstudiante" />
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Escribe el nombre"/>
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div asp-validation-summary="ModelOnly" class="text-bg-danger mb-3"></div>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

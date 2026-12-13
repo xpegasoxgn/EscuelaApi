@@ -112,9 +112,10 @@ namespace EscuelaWeb.Controllers
                 return RedirectToAction(nameof(Index));
 
             }
-            catch (HttpRequestException)
+            catch (HttpRequestException ex)
             {
-                return StatusCode(503, "No se pudo conectar con la API. Por favor, inténtelo más tarde.");
+                ModelState.AddModelError(string.Empty, "erroral actualizar :" + ex.Message);
+                
             }
             catch (TaskCanceledException)
             {
