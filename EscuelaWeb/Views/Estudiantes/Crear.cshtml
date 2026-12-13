@@ -1,0 +1,35 @@
+﻿@model EscuelaWeb.Models.CrearEstudianteViewModel
+@{
+    ViewData["Title"] = "Crear Estudiante";
+}
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h1>Crear Estudiante</h1>
+            </div>
+            <div class="card-body">
+                <form asp-action="Crear" method="post">
+                    <div asp-validation-summary="ModelOnly"></div>
+                        <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label"></label>
+                        <input asp-for="Nombre" class="form-control"  placeholder="escribir nombre"/>
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        
+                    <button type="submit" class="btn btn-primary">Crear</button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                                                volver al listado
+                    </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
