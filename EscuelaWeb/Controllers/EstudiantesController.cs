@@ -1,20 +1,35 @@
-﻿using EscuelaWeb.Models;   
+﻿using EscuelaWeb.Models;
+using EscuelaWeb.Servicios;
 using Microsoft.AspNetCore.Mvc;
-
 
 namespace EscuelaWeb.Controllers
 {
-    public class EstudiantesController: Controller
+    public class EstudiantesController : Controller
     {
-        public IActionResult Index()
+        private readonly EstudiantesApiClient _api;
+
+        public EstudiantesController(EstudiantesApiClient api)
         {
-            var estudiantes = new List<EstudianteViewModel>
+            _api = api;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            try
             {
-                new EstudianteViewModel { IdEstudiante = 1, Nombre = "Juan" },
-                new EstudianteViewModel { IdEstudiante = 2, Nombre = "María"},
-                new EstudianteViewModel { IdEstudiante = 3, Nombre = "Carlos"}
-            };
-            return View(estudiantes);
+                var estudiantes = await _api.ListarAsync();
+                return View(estudiantes);
+            }
+            catch (HttpRequestException)
+            {
+                ViewBag.Error = "No se pudo consultar EscuelaApi. Revisa su ejecución y dirección.";
+            }
+            catch (TaskCanceledException)
+            {
+                ViewBag.Error = "La consulta tardó demasiado tiempo o la API no está disponible.";
+            }
+
+            return View(new List<EstudianteViewModel>());
         }
     }
 }

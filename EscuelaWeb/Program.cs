@@ -1,7 +1,16 @@
+using EscuelaWeb.Servicios;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddHttpClient<EstudiantesApiClient>(cliente =>
+{
+    var direccion = builder.Configuration["EscuelaApi:BaseUrl"]
+        ?? throw new InvalidOperationException("Falta configurar EscuelaApi:BaseUrl");
+    cliente.BaseAddress = new Uri(direccion);
+    cliente.Timeout = TimeSpan.FromSeconds(10);
+});
 
 var app = builder.Build();
 
