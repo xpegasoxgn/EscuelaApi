@@ -16,10 +16,15 @@
                 Consulta del registro escolar de los estudiantes de la institución educativa.
             </p>
         </div>
-        <a asp-action="Index" class="btn btn-primary align-self-center">
-            <i class="bi bi-plus-lg"></i>
-            Actualizar listado
-        </a>
+        <div class="d-flex gap-2 align-self-center">
+            <a asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i>
+                Actualizar listado
+            </a>
+            <a asp-action="Crear" class="btn btn-success">
+                Registrar estudiante
+            </a>
+        </div>
     </div>
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-primary text-white">

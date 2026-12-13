@@ -31,5 +31,37 @@ namespace EscuelaWeb.Controllers
 
             return View(new List<EstudianteViewModel>());
         }
+
+        [HttpGet]
+        public IActionResult Crear()
+        {
+            return View(new CrearEstudianteViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Crear(CrearEstudianteViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+
+            try
+            {
+                await _api.CrearAsync(modelo);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException ex)
+            {
+                ModelState.AddModelError(string.Empty, $"No se pudo registrar el estudiante en EscuelaApi ({ex.Message}).");
+            }
+            catch (TaskCanceledException)
+            {
+                ModelState.AddModelError(string.Empty, "La consulta tardó demasiado tiempo o la API no está disponible.");
+            }
+
+            return View(modelo);
+        }
     }
 }
