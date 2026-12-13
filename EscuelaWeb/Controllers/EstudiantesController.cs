@@ -65,5 +65,62 @@ namespace EscuelaWeb.Controllers
             return View(solicitud);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var estudiante = await _api.ObtenerPorIdAsync(id);
+                if (estudiante == null)
+                {
+                    return NotFound("el estudiante no existe");
+                }
+                var modelo = new EditarEstudianteViewModel
+                {
+                    IdEstudiante = estudiante.IdEstudiante,
+                    Nombre = estudiante.Nombre
+                };
+                return View(modelo);
+
+            }
+            catch (HttpRequestException)
+            {
+                return StatusCode(503, "No se pudo conectar con la API. Por favor, inténtelo más tarde.");
+            }
+            catch (TaskCanceledException)
+            {
+                return StatusCode(503, "La solicitud tardó demasiado tiempo. Por favor, inténtelo más tarde.");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, EditarEstudianteViewModel solicitud)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(solicitud);
+            }
+            try
+            {
+                bool actualizado = await _api.ActualizarAsync(id, solicitud);
+                
+                if (!actualizado)
+                {
+                    return NotFound("el estudiante ya no existe");
+                }
+
+                return RedirectToAction(nameof(Index));
+
+            }
+            catch (HttpRequestException)
+            {
+                return StatusCode(503, "No se pudo conectar con la API. Por favor, inténtelo más tarde.");
+            }
+            catch (TaskCanceledException)
+            {
+                return StatusCode(503, "La solicitud tardó demasiado tiempo. Por favor, inténtelo más tarde.");
+            }
+            return View(solicitud);
+        }
     }
 }
