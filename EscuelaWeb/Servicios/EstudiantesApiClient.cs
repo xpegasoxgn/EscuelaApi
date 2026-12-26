@@ -3,6 +3,13 @@ using EscuelaWeb.Models;
 
 namespace EscuelaWeb.Servicios
 {
+    public enum ResultadoEliminarEstudianteWeb
+    {
+        Eliminado,
+        NoEncontrado,
+        TieneInscripciones
+    }
+
     public class EstudiantesApiClient
     {
         private readonly HttpClient _http;
@@ -49,6 +56,21 @@ namespace EscuelaWeb.Servicios
             }
             response.EnsureSuccessStatusCode();
             return true;
+        }
+
+        public async Task<ResultadoEliminarEstudianteWeb> EliminarAsync(int id)
+        {
+            using var respuesta = await _http.DeleteAsync($"api/estudiantes/{id}");
+            if (respuesta.StatusCode == HttpStatusCode.NotFound)
+            {
+                return ResultadoEliminarEstudianteWeb.NoEncontrado;
+            }
+            if (respuesta.StatusCode == HttpStatusCode.BadRequest || respuesta.StatusCode == HttpStatusCode.Conflict)
+            {
+                return ResultadoEliminarEstudianteWeb.TieneInscripciones;
+            }
+            respuesta.EnsureSuccessStatusCode();
+            return ResultadoEliminarEstudianteWeb.Eliminado;
         }
     }
 }

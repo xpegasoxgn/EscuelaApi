@@ -118,5 +118,37 @@ namespace EscuelaWeb.Controllers
                 return StatusCode(503, "La solicitud tardó demasiado tiempo. Por favor, inténtelo más tarde.");
             }
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            try
+            {
+                var resultado = await _api.EliminarAsync(id);
+                switch (resultado)
+                {
+                    case ResultadoEliminarEstudianteWeb.Eliminado:
+                        TempData["Exito"] = "Estudiante eliminado correctamente.";
+                        break;
+                    case ResultadoEliminarEstudianteWeb.NoEncontrado:
+                        TempData["Error"] = "El estudiante no existe o ya fue eliminado.";
+                        break;
+                    case ResultadoEliminarEstudianteWeb.TieneInscripciones:
+                        TempData["Error"] = "No se puede eliminar el estudiante porque tiene inscripciones asociadas.";
+                        break;
+                }
+            }
+            catch (HttpRequestException)
+            {
+                TempData["Error"] = "No se pudo conectar con la API para eliminar el estudiante.";
+            }
+            catch (TaskCanceledException)
+            {
+                TempData["Error"] = "La solicitud tardó demasiado tiempo o la API no está disponible.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

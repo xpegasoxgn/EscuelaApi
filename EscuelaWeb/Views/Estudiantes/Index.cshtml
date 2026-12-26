@@ -52,9 +52,12 @@
                                 <a asp-action="Editar" asp-route-id="@estudiante.IdEstudiante" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i> Editar
                                 </a>
-                                <a asp-action="Eliminar" asp-route-id="@estudiante.IdEstudiante" class="btn btn-sm btn-outline-danger">
-                                    <i class="bi bi-trash"></i> Eliminar
-                                </a>
+                                <form asp-action="Eliminar" asp-route-id="@estudiante.IdEstudiante" method="post" class="d-inline formulario-eliminar">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i> Eliminar
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     }
@@ -64,3 +67,49 @@
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.formulario-eliminar').forEach(function (formulario) {
+            formulario.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: 'No podrás revertir esto.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        formulario.submit();
+                    }
+                });
+            });
+        });
+    </script>
+
+    @if (TempData["Exito"] is string exito)
+    {
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Correcto',
+                text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(exito))
+            });
+        </script>
+    }
+
+    @if (TempData["Error"] is string mensajeError)
+    {
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(mensajeError))
+            });
+        </script>
+    }
+}
